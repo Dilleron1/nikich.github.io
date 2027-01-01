@@ -32,33 +32,32 @@ footer{padding:27px 0 38px;display:flex;justify-content:space-between;gap:15px;c
 @media(max-width:480px){.wrap{width:calc(100% - 28px)}nav{gap:10px}nav a:nth-child(2){display:none}.tool{padding:8px;font-size:9px}.hero{padding:52px 0}.art{min-height:225px}.art-frame{width:180px}.section-head{align-items:flex-start;flex-direction:column}.skill-grid{grid-template-columns:1fr}.contact-panel{padding:25px}.contact-links a{flex:1;text-align:center}footer{flex-direction:column}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}.reveal{opacity:1;transform:none}}
 
-/* Winter decorations */
+/* Minimal monochrome refresh */
+:root{--bg:#111;--fg:#ededeb;--muted:#92928f;--line:rgba(237,237,235,.16);--red:#c8c8c4;--cream:#1b1b1a;--yellow:#222;--blue:#222;--green:#1d1d1c;--pink:#222;--ink:#111}
+[data-theme=light]{--bg:#f1f1ef;--fg:#171716;--muted:#686865;--line:rgba(23,23,22,.17);--ink:#f1f1ef;--cream:#e8e8e5}
+body:after{background:radial-gradient(circle,rgba(255,255,255,.055),transparent 68%)}
+.kicker,.index,h1 span{color:var(--muted)}
+.kicker:before{background:var(--muted)}
+.art-frame{background:#242423;border-color:var(--line);box-shadow:10px 10px 0 #343432}
+.sticker{background:#191918!important;color:var(--fg);border:1px solid var(--line);box-shadow:3px 3px 0 #343432}
+.cross{color:var(--muted)}
+.btn.hot{background:#e8e8e5;color:#111;border-color:#e8e8e5}
+.btn:hover{box-shadow:4px 4px 0 #777}
+.project,.project:nth-child(3n+2),.project:nth-child(3n){background:#1b1b1a;color:var(--fg);border:1px solid var(--line);box-shadow:4px 4px 0 #353533}
+.project:hover{box-shadow:7px 7px 0 #555}
+.skill,.skill:nth-child(2),.skill:nth-child(3){background:#1b1b1a;color:var(--fg);border:1px solid var(--line);box-shadow:4px 4px 0 #353533}
+.chip{border-color:var(--line)}
+.contact-panel{background:#1b1b1a;color:var(--fg);border:1px solid var(--line);box-shadow:5px 5px 0 #353533}
+.contact-panel .index{color:var(--muted)!important}
+.contact-links a{border-color:var(--line)}
+.contact-links a:hover{background:var(--fg);color:var(--bg)}
+.ticker{color:var(--muted)}
 #snowfall{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:18}
-#winter-lights{position:fixed;inset:0 0 auto;height:112px;width:100%;z-index:21;pointer-events:none;overflow:visible}
-#winter-lights svg{width:100%;height:100%;overflow:visible}
-#winter-lights .wire{fill:none;stroke:#b8a47a;stroke-width:2.5;stroke-linecap:round;filter:drop-shadow(0 1px 2px #0008)}
-#winter-lights .bulb{cursor:pointer;pointer-events:auto;outline:none}
-#winter-lights .bulb circle{stroke:#30251d;stroke-width:2;filter:drop-shadow(0 0 5px currentColor);transition:opacity .2s,filter .2s}
-#winter-lights .bulb:hover circle,#winter-lights .bulb:focus circle{filter:drop-shadow(0 0 12px currentColor);stroke:#fff}
-#winter-lights.is-broken .wire{stroke-dasharray:8 7;opacity:.5}
-#winter-lights.is-broken .bulb circle{opacity:.13;filter:none}
-#fox-helper{position:fixed;left:100vw;top:66px;z-index:22;font-size:30px;line-height:1;pointer-events:none;filter:drop-shadow(2px 3px 0 #171513);transition:left 1.65s cubic-bezier(.4,0,.2,1),transform .25s;opacity:0}
-#fox-helper.walking{opacity:1;animation:fox-bob .28s ease-in-out infinite alternate}
-#fox-helper.repairing{transform:rotate(-12deg) scale(1.13)}
-#winter-hint{position:fixed;right:14px;bottom:14px;z-index:23;padding:8px 11px;background:var(--cream);color:var(--ink);border:2px solid var(--ink);box-shadow:3px 3px 0 var(--red);font:9px var(--mono);pointer-events:none;opacity:0;transform:translateY(6px);transition:.25s}
-#winter-hint.visible{opacity:1;transform:none}
-@keyframes fox-bob{from{margin-top:0}to{margin-top:-5px}}
-@media(prefers-reduced-motion:reduce){#fox-helper.walking{animation:none}#fox-helper{transition:none}}
-
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}.reveal{opacity:1;transform:none}}
 </style></head>
 <body>
 
 <canvas id="snowfall" aria-hidden="true"></canvas>
-<div id="winter-lights" aria-label="Гирлянда. Нажми на лампочку, чтобы погасить огоньки.">
-  <svg id="lights-svg" viewBox="0 0 1200 112" preserveAspectRatio="none" role="img" aria-label="Интерактивная новогодняя гирлянда"></svg>
-</div>
-<div id="fox-helper" aria-hidden="true">🦊</div>
-<div id="winter-hint" role="status">🦊 Лисичка чинит гирлянду…</div>
 
 <header class="wrap"><a class="logo" href="#top">NIKICH<b>®</b></a><nav aria-label="Навигация"><a href="#top" data-i="home">ГЛАВНАЯ</a><a href="#projects" data-i="projects">ПРОЕКТЫ</a><a href="#stack" data-i="stack">СТЕК</a><a href="#contact" data-i="contact">КОНТАКТЫ</a></nav><div class="header-tools"><button class="tool" id="lang" aria-label="Switch language">RU / EN</button><button class="tool" id="theme" aria-label="Switch theme">◐</button></div></header>
 <main id="top">
@@ -79,8 +78,7 @@ const grid=document.getElementById('project-grid'),escapeHTML=v=>String(v??'').r
 fetch('https://api.github.com/users/Dilleron1/repos?per_page=100&sort=updated').then(r=>{if(!r.ok)throw Error();return r.json()}).then(repos=>{const items=repos.filter(r=>!r.fork&&!r.archived).slice(0,6);if(!items.length)throw Error();grid.innerHTML=items.map((r,i)=>'<a class="project" href="'+escapeHTML(r.html_url)+'" target="_blank" rel="noreferrer"><div class="project-top"><span>0'+(i+1)+' / PROJECT</span><span>↗</span></div><div><h3>'+escapeHTML(r.name.replace(/[-_]/g,' '))+'</h3><p>'+escapeHTML(r.description||'Open-source project, experiment or development work.')+'</p></div><div class="project-bottom"><span>'+escapeHTML(r.language||'CODE')+'</span><span>VIEW REPOSITORY ↗</span></div></a>').join('')}).catch(()=>{grid.innerHTML='<a class="project" href="https://github.com/Dilleron1?tab=repositories"><div class="project-top"><span>PROJECT ARCHIVE</span><span>↗</span></div><div><h3>GitHub repositories</h3><p>Browse public projects, experiments and code.</p></div><div class="project-bottom"><span>GITHUB</span><span>OPEN ↗</span></div></a>'});
 </script>
 <script>
-
-/* Snow, breakable fairy lights and the little fox repairer */
+/* Subtle snowfall */
 (()=>{
   const canvas=document.getElementById('snowfall'),ctx=canvas.getContext('2d');
   if(!ctx)return;
@@ -90,27 +88,13 @@ fetch('https://api.github.com/users/Dilleron1/repos?per_page=100&sort=updated').
     const dpr=Math.min(window.devicePixelRatio||1,2);
     w=window.innerWidth;h=window.innerHeight;canvas.width=w*dpr;canvas.height=h*dpr;
     canvas.style.width=w+'px';canvas.style.height=h+'px';ctx.setTransform(dpr,0,0,dpr,0,0);
-    flakes=Array.from({length:Math.min(115,Math.max(45,Math.round(w/10)))},()=>({x:Math.random()*w,y:Math.random()*h,r:1+Math.random()*2.5,v:.45+Math.random()*1.25,drift:(Math.random()-.5)*.55,phase:Math.random()*6.28,alpha:.35+Math.random()*.55}));
+    flakes=Array.from({length:Math.min(75,Math.max(28,Math.round(w/17)))},()=>({x:Math.random()*w,y:Math.random()*h,r:.7+Math.random()*1.7,v:.25+Math.random()*.7,drift:(Math.random()-.5)*.3,phase:Math.random()*6.28,alpha:.18+Math.random()*.32}));
   }
   function snow(){
     ctx.clearRect(0,0,w,h);
-    for(const p of flakes){ctx.beginPath();ctx.fillStyle='rgba(255,255,255,'+p.alpha+')';ctx.arc(p.x,p.y,p.r,0,Math.PI*2);ctx.fill();p.y+=p.v;p.x+=p.drift+Math.sin(p.phase+=.012)*.28;if(p.y>h+5){p.y=-5;p.x=Math.random()*w}if(p.x>w+5)p.x=-5;if(p.x< -5)p.x=w+5}
+    for(const p of flakes){ctx.beginPath();ctx.fillStyle='rgba(235,235,232,'+p.alpha+')';ctx.arc(p.x,p.y,p.r,0,Math.PI*2);ctx.fill();p.y+=p.v;p.x+=p.drift+Math.sin(p.phase+=.01)*.15;if(p.y>h+4){p.y=-4;p.x=Math.random()*w}if(p.x>w+4)p.x=-4;if(p.x< -4)p.x=w+4}
     if(!reduced)requestAnimationFrame(snow);
   }
   resize();snow();window.addEventListener('resize',resize,{passive:true});
-  if(reduced){ctx.clearRect(0,0,w,h);flakes.slice(0,28).forEach(p=>{ctx.beginPath();ctx.fillStyle='rgba(255,255,255,.55)';ctx.arc(p.x,p.y,p.r,0,Math.PI*2);ctx.fill()})}
-  const shell=document.getElementById('winter-lights'),svg=document.getElementById('lights-svg'),fox=document.getElementById('fox-helper'),hint=document.getElementById('winter-hint');
-  const NS='http://www.w3.org/2000/svg',colors=['#ff5b50','#ffd65a','#7bd6a3','#7dc9f2','#e99ac1'];
-  const points=Array.from({length:17},(_,i)=>({x:55+i*68.2,y:24+Math.sin(i/16*Math.PI)*42}));
-  const wire=document.createElementNS(NS,'path');wire.setAttribute('class','wire');wire.setAttribute('d',points.map((p,i)=>(i?'L':'M')+p.x+' '+p.y).join(' '));svg.appendChild(wire);
-  let repairTimer;
-  points.forEach((p,i)=>{
-    const g=document.createElementNS(NS,'g');g.setAttribute('class','bulb');g.setAttribute('tabindex','0');g.setAttribute('role','button');g.setAttribute('aria-label','Сломать гирлянду, лампочка '+(i+1));
-    const stem=document.createElementNS(NS,'path');stem.setAttribute('d','M'+p.x+' '+(p.y-1)+' v7');stem.setAttribute('stroke','#b8a47a');stem.setAttribute('stroke-width','2');stem.setAttribute('fill','none');g.appendChild(stem);
-    const c=document.createElementNS(NS,'circle');c.setAttribute('cx',p.x);c.setAttribute('cy',p.y+12);c.setAttribute('r',6.5);c.setAttribute('fill',colors[i%colors.length]);g.appendChild(c);svg.appendChild(g);
-    const breakIt=()=>{if(shell.classList.contains('is-broken'))return;shell.classList.add('is-broken');hint.classList.add('visible');fox.style.left='calc('+Math.max(3,Math.min(94,p.x/12))+'vw - 15px)';fox.classList.add('walking');fox.classList.remove('repairing');clearTimeout(repairTimer);repairTimer=setTimeout(()=>{fox.classList.remove('walking');fox.classList.add('repairing');hint.textContent='✨ Готово! Лисичка всё починила.';shell.classList.remove('is-broken');setTimeout(()=>{fox.style.left='105vw';fox.classList.remove('repairing');hint.classList.remove('visible');hint.textContent='🦊 Лисичка чинит гирлянду…'},950)},1900)};
-    g.addEventListener('click',breakIt);g.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();breakIt()}});
-  });
 })();
-
 </script></body></html>
